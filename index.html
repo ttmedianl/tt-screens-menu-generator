@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Menugenerator · TT Screens</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="menu.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="identity"><span class="logo" aria-hidden="true">TT</span>
+      <div><strong>TT Screens</strong><h1>Menugenerator</h1></div>
+    </div>
+    <div class="actions">
+      <select id="demo" aria-label="Voorbeeldmenu openen">
+        <option value="">Voorbeelden</option>
+        <option value="grill">Grill 51</option>
+        <option value="coffee">Kop &amp; Boon</option>
+      </select>
+      <button id="open">Menu openen</button>
+      <input id="import" type="file" accept=".json,application/json" hidden>
+      <button id="save">Menu bewaren</button>
+    </div>
+  </header>
+  <noscript>Schakel JavaScript in om de menugenerator te gebruiken.</noscript>
+  <main>
+    <section class="workspace" aria-label="Voorbeeld en export">
+      <div class="tools">
+        <div class="tabs" role="group" aria-label="Formaat" id="formats">
+          <button data-key="screen" aria-pressed="true">Scherm</button>
+          <button data-key="flyer" aria-pressed="false">A5-flyer</button>
+          <button data-key="post" aria-pressed="false">Post</button>
+          <button data-key="story" aria-pressed="false">Story</button>
+        </div>
+        <div class="tabs" role="group" aria-label="Taal van menu en invoervelden" id="languages">
+          <button data-key="nl" aria-pressed="true" aria-label="Nederlands">NL</button>
+          <button data-key="tr" aria-pressed="false" aria-label="Türkçe">TR</button>
+          <button data-key="en" aria-pressed="false" aria-label="English">EN</button>
+        </div>
+      </div>
+      <div class="board"><canvas id="preview" width="1920" height="1080" role="img" aria-label="Voorbeeld van het menu"></canvas></div>
+      <div class="export">
+        <div><strong id="dimensions"></strong><p id="summary"></p></div>
+        <button id="download" class="primary">PNG downloaden <span aria-hidden="true">↓</span></button>
+      </div>
+      <p class="notice" role="alert" id="error" hidden></p>
+      <p role="status" id="status"></p>
+      <div class="notes">
+        <strong>Alleen op dit apparaat</strong>
+        <p>Bewaar je menu als JSON om later verder te werken. Foto’s blijven in deze sessie en gaan alleen mee in de PNG. Een gedownloade PNG verandert niet als een actie afloopt.</p>
+      </div>
+    </section>
+    <aside aria-label="Menu aanpassen">
+      <section>
+        <h2>Jouw zaak</h2>
+        <label>Naam<input id="brand" maxlength="30" required></label>
+        <label>Locatie of korte tekst<input id="location" maxlength="42" placeholder="Bijv. Marktplein 51"></label>
+        <label>Kleuren<select id="theme">
+          <option value="fire">Tomaat &amp; crème</option>
+          <option value="forest">Bosgroen &amp; limoen</option>
+          <option value="night">Paars &amp; roze</option>
+        </select></label>
+      </section>
+      <section>
+        <div class="line"><h2>Producten <small id="count"></small></h2><button id="add" class="light">+ Toevoegen</button></div>
+        <p>Kies een product om het te bewerken en uit te lichten.</p>
+        <div id="rows" role="group" aria-label="Kies een product"></div>
+      </section>
+      <section id="fields">
+        <div class="line"><h2>Bewerken <small id="locale"></small></h2><button id="delete" class="link">Verwijderen</button></div>
+        <p id="translation">Vul per taal je eigen teksten in. De prijzen gelden voor alle talen.</p>
+        <label>Productnaam<input id="name" maxlength="36" aria-describedby="translation"></label>
+        <label>Omschrijving<input id="detail" maxlength="60"></label>
+        <div class="pair">
+          <label>Prijs (€)<input id="price" inputmode="decimal" maxlength="6" required></label>
+          <label>Actieprijs (€)<input id="deal" inputmode="decimal" maxlength="6" placeholder="Geen"></label>
+        </div>
+        <label>Einde actie <span>(lokale tijd, optioneel)</span><input id="end" type="datetime-local" max="9999-12-31T23:59"></label>
+        <p id="timing"></p>
+        <label class="check"><input type="checkbox" id="out">Uitverkocht</label>
+        <label>Illustratie<select id="art">
+          <option value="burger">Burger</option>
+          <option value="coffee">Koffie</option>
+          <option value="type">Voorletters</option>
+        </select></label>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="line photo"><button id="photo">Eigen foto kiezen</button><button id="clear" class="link" hidden>Foto wissen</button></div>
+        <p>JPG, PNG of WebP tot 8 MB en 24 megapixels. De foto wordt centraal bijgesneden.</p>
+      </section>
+    </aside>
+  </main>
+  <footer>TT Screens &nbsp; / &nbsp; Open source · MIT &nbsp; / &nbsp; TT-Media B.V.</footer>
+</body>
+</html>
